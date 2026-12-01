@@ -44,6 +44,8 @@ header.top .eyebrow{color:color-mix(in srgb,var(--paper) 70%,transparent)}
 header.top h1{font-size:clamp(1.7rem,4.2vw,2.8rem);font-weight:800;letter-spacing:-.02em}
 header.top h1 mark{background:var(--hl);color:var(--hl-ink);padding:0 .18em;border-radius:3px}
 header.top p{margin:0;max-width:70ch;color:color-mix(in srgb,var(--paper) 82%,transparent)}
+header.top p.for{font:600 1rem/1.3 var(--f-display);color:var(--paper)}
+header.top p.for b{color:var(--hl);font-weight:800}
 nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--card)}
 nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:8px}
@@ -111,6 +113,7 @@ footer .wrap{padding-block:20px 40px}
   <div class="wrap">
     <div class="eyebrow">CBSE · Class X · Board exam 2026-27</div>
     <h1>Class 10 Board <mark>Blueprint</mark> 2026-27</h1>
+    <p class="for">Prepared for <b>Raghav Pansari</b></p>
     <p>Chapter-wise weightage, topic ABC analysis and repeated questions for English, Hindi A, Maths Standard, Science, Social Science and Hindustani Music (Vocal), built from every readable CBSE board paper (2022–2026, main, supplementary and 2026 Exam-2) and every sample paper up to 2026-27, mapped to the 2026-27 syllabus.</p>
   </div>
 </header>
@@ -500,7 +503,7 @@ function route(){
 window.addEventListener('hashchange', route);
 if(!location.hash){ try{ const k=localStorage.getItem('cbse-tab'); if(k&&R[k]) history.replaceState(null,'','#'+k); }catch(e){} }
 route();
-document.getElementById('foot').innerHTML = `Data generated ${esc(D.generated)} from official CBSE question papers, sample papers and the 2026-27 curriculum. Not affiliated with CBSE. Question texts are shortened excerpts for reference; download full papers from the official links.`;
+document.getElementById('foot').innerHTML = `Prepared for Raghav Pansari. Data generated ${esc(D.generated)} from official CBSE question papers, sample papers and the 2026-27 curriculum. Not affiliated with CBSE. Question texts are shortened excerpts for reference; download full papers from the official links.`;
 })();
 </script>
 </body>

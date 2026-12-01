@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Class 10 Board Blueprint 2026-27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
+<style>
+/* Layout: sticky subject bar over a single reading column (max 1180px); every subject view = summary → weightage → heatmap → ABC → repeats → paper explorer */
+:root{
+  --paper:#F5F6FA; --card:#FFFFFF; --ink:#13203A; --muted:#5A6479; --line:#DDE2EC; --soft:#EEF1F7;
+  --accent:#2347B8; --accent-ink:#FFFFFF; --hl:#FFD23F; --hl-ink:#3A2C00;
+  --a:#C8283E; --b:#D9822B; --c:#3E7CB1; --ok:#2E8B57; --warn:#B7791F;
+  --heat:#2347B8;
+  --f-display:'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --f-body:'Inter', 'Noto Sans Devanagari', 'Segoe UI', system-ui, sans-serif;
+  --f-mono:'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --f-hi:'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#0D1322; --card:#151D30; --ink:#E7EBF4; --muted:#9AA4BA; --line:#283350; --soft:#1B2440;
+  --accent:#7EA0FF; --accent-ink:#0D1322; --hl:#FFD23F; --hl-ink:#2A2000;
+  --a:#FF6B7F; --b:#F4A951; --c:#6FB0E8; --ok:#5CC28C; --warn:#E0B354; --heat:#7EA0FF; color-scheme: dark; } }
+:root[data-theme="dark"]{
+  --paper:#0D1322; --card:#151D30; --ink:#E7EBF4; --muted:#9AA4BA; --line:#283350; --soft:#1B2440;
+  --accent:#7EA0FF; --accent-ink:#0D1322; --hl:#FFD23F; --hl-ink:#2A2000;
+  --a:#FF6B7F; --b:#F4A951; --c:#6FB0E8; --ok:#5CC28C; --warn:#E0B354; --heat:#7EA0FF; color-scheme: dark; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--f-body);-webkit-font-smoothing:antialiased}
+.hi{font-family:var(--f-hi)}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--f-display);line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:1.55rem;font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.1rem;font-weight:700}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{background:var(--ink);color:var(--paper)}
+header.top .wrap{padding-block:28px 22px;display:grid;gap:10px}
+.eyebrow{font:600 .72rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+header.top .eyebrow{color:color-mix(in srgb,var(--paper) 70%,transparent)}
+header.top h1{font-size:clamp(1.7rem,4.2vw,2.8rem);font-weight:800;letter-spacing:-.02em}
+header.top h1 mark{background:var(--hl);color:var(--hl-ink);padding:0 .18em;border-radius:3px}
+header.top p{margin:0;max-width:70ch;color:color-mix(in srgb,var(--paper) 82%,transparent)}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--card)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:8px}
+nav.tabs a{flex:none;text-decoration:none;color:var(--muted);font-weight:600;font-size:.92rem;padding:8px 12px;border-radius:8px;white-space:nowrap}
+nav.tabs a:hover{background:var(--soft);color:var(--ink)}
+nav.tabs a[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
+nav.tabs a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+main .wrap{padding-block:26px 60px;display:grid;gap:28px}
+section.block{display:grid;gap:14px;min-width:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.lead{color:var(--muted);max-width:75ch;margin:0}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:820px){ .g4{grid-template-columns:repeat(2,minmax(0,1fr))} .g3,.g2{grid-template-columns:minmax(0,1fr)} }
+.stat{display:grid;gap:2px}
+.stat{min-width:0}
+.stat b{font:800 clamp(1.35rem,5.5vw,1.9rem)/1.1 var(--f-display);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat span{color:var(--muted);font-size:.85rem}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;min-width:0}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:7px 9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 .72rem/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--soft);position:sticky;top:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--f-mono);font-size:.85rem}
+tr.unit td{background:var(--soft);font-weight:700}
+.bar{height:9px;border-radius:5px;background:var(--soft);min-width:70px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:5px}
+.bar.hl i{background:var(--hl)}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:22px;padding:0 7px;border-radius:6px;font:700 .75rem/1 var(--f-mono);color:#fff}
+.chip.A{background:var(--a)} .chip.B{background:var(--b)} .chip.C{background:var(--c)}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 7px;border-radius:20px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.tag.warn{border-color:var(--warn);color:var(--warn)} .tag.ok{border-color:var(--ok);color:var(--ok)} .tag.bad{border-color:var(--a);color:var(--a)}
+.heat td.h{text-align:center;font:500 .78rem var(--f-mono);font-variant-numeric:tabular-nums;min-width:46px;border-left:1px solid var(--line)}
+.heat th.v{writing-mode:vertical-rl;transform:rotate(180deg);height:92px;text-align:left;padding:6px 4px;white-space:nowrap}
+.heat td.name{white-space:nowrap;position:sticky;left:0;background:var(--card);z-index:1;max-width:280px;overflow:hidden;text-overflow:ellipsis}
+.legend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:.82rem;color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button.f{font:600 .85rem var(--f-body);padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.f[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+select,input[type=search]{font:500 .9rem var(--f-body);padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+details.ex summary{cursor:pointer;color:var(--accent);font-size:.82rem;font-weight:600}
+details.ex ul{margin:6px 0 0;padding-left:18px;color:var(--muted);font-size:.85rem}
+.q{font-size:.86rem}
+.q td:last-child{min-width:260px}
+.muted{color:var(--muted)}
+.small{font-size:.83rem}
+.pill-row{display:flex;flex-wrap:wrap;gap:6px}
+.callout{border-left:4px solid var(--hl);background:var(--soft);padding:12px 14px;border-radius:0 10px 10px 0}
+.kbd{font-family:var(--f-mono);font-size:.8rem;background:var(--soft);padding:1px 6px;border-radius:4px}
+.abcexp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:820px){ .abcexp{grid-template-columns:minmax(0,1fr)} }
+.heat td.book{white-space:nowrap}
+.abcexp div{display:flex;gap:10px;align-items:flex-start;font-size:.88rem}
+ol.method li{margin-bottom:6px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
+footer .wrap{padding-block:20px 40px}
+.spark{display:block}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+@media (max-width:640px){ th,td{padding:6px 6px} h2{font-size:1.3rem} .panel{padding:14px} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">CBSE · Class X · Board exam 2026-27</div>
+    <h1>Class 10 Board <mark>Blueprint</mark> 2026-27</h1>
+    <p>Chapter-wise weightage, topic ABC analysis and repeated questions for English, Hindi A, Maths Standard, Science, Social Science and Hindustani Music (Vocal), built from every readable CBSE board paper (2022–2026, main, supplementary and 2026 Exam-2) and every sample paper up to 2026-27, mapped to the 2026-27 syllabus.</p>
+  </div>
+</header>
+<nav class="tabs" aria-label="Subjects"><div class="wrap" id="tabs"></div></nav>
+<main><div class="wrap" id="view"></div></main>
+<footer><div class="wrap" id="foot"></div></footer>
+<script src="data.js"></script>
+<script>
+(function(){
+const D = window.CBSE;
+const V = document.getElementById('view');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = (v, d=1) => (v==null||isNaN(v)) ? '–' : (+v).toFixed(d).replace(/\.0$/,'');
+const TABS = [
+  ['overview','Overview'],['maths','Maths Standard'],['science','Science'],['sst','Social Science'],
+  ['english','English L&L'],['hindi','Hindi A'],['music','Music (Vocal)'],['method','Method & sources']];
+document.getElementById('tabs').innerHTML = TABS.map(([k,l]) => `<a href="#${k}" data-k="${k}">${l}</a>`).join('');
+const MAIN_S = ['2023','2024','2025','2026','2026 Exam-2'];
+
+function bar(v, max, cls=''){ const w = max>0 ? Math.max(2, Math.min(100, 100*v/max)) : 0; return `<div class="bar ${cls}" role="img" aria-label="${fmt(v)}"><i style="width:${w}%"></i></div>`; }
+function heatCell(v, max){ const p = max>0 ? Math.round(85*v/max) : 0; const txt = v>0 ? fmt(v) : '·'; const strong = p>48; return `<td class="h" style="background:color-mix(in srgb, var(--heat) ${p}%, transparent);${strong?'color:var(--paper);':''}">${txt}</td>`; }
+function spark(vals){
+  const w=86,h=24,pad=3; const pts=vals.map((v,i)=>[v,i]).filter(p=>p[0]!=null);
+  if(pts.length<2) return '';
+  const mx=Math.max(...vals.filter(v=>v!=null),1);
+  const xy=pts.map(([v,i])=>[pad+i*(w-2*pad)/(vals.length-1), h-pad-(h-2*pad)*v/mx]);
+  const d=xy.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  const last=xy[xy.length-1];
+  return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--accent)" stroke-width="1.6"/><circle cx="${last[0]}" cy="${last[1]}" r="2.6" fill="var(--accent)"/></svg>`;
+}
+function chip(c){ return `<span class="chip ${c}">${c}</span>`; }
+function sessLegend(s, n){ return `${esc(s)}${n?` <span class="muted">(${n})</span>`:''}`; }
+
+/* ---------- ABC table (shared) ---------- */
+function abcBlock(id, items, opts={}){
+  const hi = opts.hi ? ' hi' : '';
+  const unitLabel = opts.unitLabel || 'Chapter';
+  const scoreLabel = opts.scoreLabel || 'Avg marks / paper';
+  const rows = items.map((x,i)=>`<tr data-c="${x.cls}">
+    <td>${chip(x.cls)}</td>
+    <td class="${hi}"><b>${esc(opts.topicFirst ? x.chapter : x.topic)}</b>${x.ex&&x.ex.length?`<details class="ex"><summary>Asked as (latest first)</summary><ul>${x.ex.map(e=>`<li><span class="tag">${esc(e[0])}</span> ${esc(e[1])}</li>`).join('')}</ul></details>`:''}</td>
+    <td class="small${hi}">${esc(opts.topicFirst ? x.topic : x.chapter)}</td>
+    <td class="num">${fmt(x.score,2)}</td><td class="num">${fmt(x.share)}%</td><td class="num">${x.freq}%</td><td class="small">${esc(x.last||'–')}</td></tr>`).join('');
+  return `<div class="panel">
+    <div class="filters" role="group" aria-label="Filter by class" data-for="${id}">
+      <button class="f" aria-pressed="true" data-f="all">All (${items.length})</button>
+      ${['A','B','C'].map(c=>`<button class="f" aria-pressed="false" data-f="${c}">${chip(c)} ${items.filter(x=>x.cls===c).length}</button>`).join('')}
+    </div>
+    <div class="scroll" style="margin-top:12px"><table id="${id}"><thead><tr><th>Class</th><th>${opts.topicFirst?'Chapter / topic':'Topic'}</th><th>${opts.topicFirst?(opts.groupLabel||'Book'):unitLabel}</th><th class="num">${scoreLabel}</th><th class="num">Share</th><th class="num">Asked in</th><th>Last seen</th></tr></thead><tbody>${rows}</tbody></table></div>
+  </div>`;
+}
+function wireFilters(){
+  document.querySelectorAll('.filters[data-for]').forEach(g=>{
+    const t = document.getElementById(g.dataset.for);
+    g.querySelectorAll('button.f').forEach(b=>b.addEventListener('click',()=>{
+      g.querySelectorAll('button.f').forEach(x=>x.setAttribute('aria-pressed', String(x===b)));
+      const f=b.dataset.f; t.querySelectorAll('tbody tr').forEach(r=>{ r.hidden = !(f==='all'||r.dataset.c===f); });
+    }));
+  });
+}
+const ABC_EXPLAIN = `<div class="abcexp">
+  <div>${chip('A')}<span><b>Must master.</b> The topics that together make up the first 70% of all marks asked (2023–2026 boards + sample papers). Revise these first and practise every format.</span></div>
+  <div>${chip('B')}<span><b>Important.</b> The next 20% of marks. Asked regularly, often as 1–3 mark questions or internal choices.</span></div>
+  <div>${chip('C')}<span><b>Cover once.</b> The last 10%. Asked occasionally; know definitions and one solved example.</span></div></div>`;
+
+/* ---------- Maths / Science / SST ---------- */
+function renderMSS(key){
+  const S = D[key], Y = D.syllabus[key];
+  const sessions = S.sessions;
+  const nPapers = S.papers.length;
+  const mainSess = MAIN_S.filter(s=>sessions.includes(s));
+  const maxPred = Math.max(...Object.values(S.pred));
+  // weightage table grouped by unit
+  let wt = '';
+  Y.units.forEach(u=>{
+    wt += `<tr class="unit"><td colspan="2">${esc(u.unit)}</td><td class="num">${u.marks}</td><td></td><td></td><td></td></tr>`;
+    u.chapters.forEach(c=>{
+      const nb = S.not_in_board.includes(c) || (key==='sst' && c==='Lifelines of National Economy');
+      const p = S.pred[c];
+      const note = nb ? `<span class="tag bad">Not in board exam</span>` : (S.partial && S.partial[c] ? `<span class="tag warn" title="${esc(S.partial[c])}">Partial</span>` : '');
+      const trend = mainSess.map(s=>S.heat[c] ? S.heat[c][s] : null);
+      wt += `<tr><td>${esc(c)} ${note}${S.partial&&S.partial[c]?`<div class="small muted">${esc(S.partial[c])}</div>`:''}</td>
+        <td style="min-width:120px">${p!=null?bar(p,maxPred,'hl'):''}</td>
+        <td class="num"><b>${p!=null?fmt(p):'–'}</b></td>
+        <td class="num">${fmt(S.recent_avg[c],1)}</td>
+        <td>${spark(trend)}</td>
+        <td class="small muted">${S.qmix[c]?Object.entries(S.qmix[c]).slice(0,3).map(([t,n])=>esc(t)).join(', '):''}</td></tr>`;
+    });
+  });
+  // extra chapters (deleted ones seen in older papers)
+  const extra = S.chapters.filter(c=>!Y.units.some(u=>u.chapters.includes(c)) && c!=='Unclassified');
+  if(extra.length){
+    wt += `<tr class="unit"><td colspan="6">Seen in older papers – not in the 2026-27 board syllabus</td></tr>`;
+    extra.forEach(c=>{ wt += `<tr><td>${esc(c)} <span class="tag bad">Removed / formative</span></td><td></td><td class="num">0</td><td class="num">${fmt(S.recent_avg[c],1)}</td><td>${spark(mainSess.map(s=>S.heat[c][s]))}</td><td></td></tr>`; });
+  }
+  // heatmap
+  const allVals = []; S.chapters.forEach(c=>sessions.forEach(s=>allVals.push(S.heat[c][s])));
+  const hmax = Math.max(...allVals);
+  const heat = `<table class="heat"><thead><tr><th>Chapter</th>${sessions.map(s=>`<th class="v">${sessLegend(s,S.sess_n[s])}</th>`).join('')}</tr></thead><tbody>
+    ${S.chapters.map(c=>`<tr><td class="name" title="${esc(c)}">${esc(c)}</td>${sessions.map(s=>heatCell(S.heat[c][s],hmax)).join('')}</tr>`).join('')}</tbody></table>`;
+  // repeats
+  const reps = S.repeats.slice(0,25).map(r=>`<tr><td class="num">${r.sessions.length}</td><td>${esc(r.text)}</td><td class="small">${esc(r.ch)}</td><td class="num">${r.marks}</td><td class="small">${r.sessions.map(esc).join(', ')}</td></tr>`).join('');
+  // pattern
+  const pat = Y.pattern.map(p=>`<tr><td><b>${esc(p[0])}</b></td><td>${esc(p[1])}</td><td class="num">${esc(p[2])}</td></tr>`).join('');
+  const comp = Y.competency.map(c=>`<tr><td>${esc(c[0])}</td><td class="num">${c[1]}</td><td class="num">${c[2]}%</td></tr>`).join('');
+  const sqp = S.papers.find(p=>p.session==='SQP 26-27');
+  V.innerHTML = `
+  <section class="block">
+    <div class="eyebrow">Subject code ${Y.code} · Theory ${Y.total} + Internal ${Y.ia} · ${Y.time}</div>
+    <h2>${esc(Y.name)}</h2>
+    <div class="grid g4">
+      <div class="panel stat"><b>${nPapers}</b><span>question papers analysed</span></div>
+      <div class="panel stat"><b>${sessions.length}</b><span>exam sessions (boards + SQPs)</span></div>
+      <div class="panel stat"><b>${S.papers.reduce((a,p)=>a+p.qs.length,0).toLocaleString('en-IN')}</b><span>questions tagged to chapters</span></div>
+      <div class="panel stat"><b>${S.abc.filter(x=>x.cls==='A').length}</b><span>A-class topics to master</span></div>
+    </div>
+  </section>
+  <section class="block">
+    <h3>Chapter-wise weightage for the 2026-27 board exam</h3>
+    <p class="lead">Predicted marks keep CBSE’s official unit totals and split each unit between its chapters in the same ratio the 2024, 2025 and 2026 papers and the latest sample papers actually used. Trend sparkline: 2023 → 2026 Exam-2.</p>
+    <div class="panel scroll"><table><thead><tr><th>Unit / chapter</th><th></th><th class="num">Predicted /80</th><th class="num">Avg 2024-26</th><th>Trend</th><th>Usual question types</th></tr></thead><tbody>${wt}</tbody></table></div>
+    <div class="panel"><h3>2026-27 syllabus notes</h3><ul class="small">${Y.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>
+  </section>
+  <section class="block">
+    <h3>Year-by-year heatmap</h3>
+    <p class="lead">Average marks per paper (scaled to 80) for each chapter in each exam session. The number in brackets is how many sets of that session were analysed. Darker means more marks. The 2022 Term-2 papers covered only half the syllabus in 40 marks, so their doubled values run high.</p>
+    <div class="panel scroll">${heat}</div>
+  </section>
+  <section class="block">
+    <h3>Topic ABC analysis</h3>
+    <p class="lead">Every question was tagged to a topic inside its chapter. Topics are ranked by average marks per paper across the 2023–2026 boards and sample papers. “Asked in” is the share of analysed papers that had at least one question on the topic.</p>
+    ${ABC_EXPLAIN}
+    ${abcBlock(key+'-abc', S.abc)}
+  </section>
+  <section class="block">
+    <h3>Questions repeated across exam sessions</h3>
+    <p class="lead">The same question (same wording) appearing in two or more different years or exams. Count = number of different sessions it appeared in.</p>
+    <div class="panel scroll"><table class="q"><thead><tr><th class="num">×</th><th>Question</th><th>Chapter</th><th class="num">Marks</th><th>Sessions</th></tr></thead><tbody>${reps||'<tr><td colspan="5" class="muted">No verbatim repeats found.</td></tr>'}</tbody></table></div>
+  </section>
+  <section class="block grid g2">
+    <div class="panel"><h3>Paper pattern 2026-27</h3><div class="scroll"><table><tbody>${pat}</tbody></table></div></div>
+    <div class="panel"><h3>Competency weightage</h3><div class="scroll"><table><thead><tr><th>Competency</th><th class="num">Marks</th><th class="num">%</th></tr></thead><tbody>${comp}</tbody></table></div></div>
+  </section>
+  ${explorer(key)}`;
+  wireFilters(); wireExplorer(key);
+}
+
+/* ---------- paper explorer ---------- */
+function explorer(key){
+  const S = D[key];
+  const opts = S.papers.map((p,i)=>`<option value="${i}">${esc(p.session)} · ${esc(p.set)} · ${esc(p.exam)}</option>`).join('');
+  return `<section class="block">
+    <h3>Paper explorer (question by question)</h3>
+    <p class="lead">Pick any analysed paper to see every question with its marks, chapter and topic. “Official file” links to the CBSE archive the paper came from.</p>
+    <div class="panel">
+      <div class="filters"><label class="small" for="${key}-sel">Paper</label><select id="${key}-sel">${opts}</select>
+      <input type="search" id="${key}-q" placeholder="Search all papers (e.g. tangent, Gandhi, ohm)" aria-label="Search questions" style="flex:1;min-width:200px"></div>
+      <div id="${key}-out" style="margin-top:12px"></div>
+    </div></section>`;
+}
+function rowsFor(key, p){
+  if(key==='english') return p.lit.map(x=>`<tr><td class="num">${x[0]}</td><td class="num">${x[1]}</td><td>${esc(x[2])}</td><td class="small">${esc(x[3])}</td><td>${esc(x[4])}</td></tr>`).join('');
+  if(key==='hindi') return p.lit.map(x=>`<tr><td class="num">${x[0]}</td><td class="num">${x[1]}</td><td class="hi">${esc(x[2])}</td><td class="small hi">${esc(x[3])}</td><td></td></tr>`).join('');
+  if(key==='music') return p.qs.map(x=>`<tr><td class="num">${x[0]}${x[2]?' ('+x[2]+')':''}</td><td class="num">${x[1]}</td><td>${esc(x[3].join(', '))}</td><td></td><td>${esc(x[4])}</td></tr>`).join('');
+  return p.qs.map(x=>`<tr><td class="num">${x[0]}</td><td class="num">${x[1]??''}</td><td>${esc(x[2])}</td><td class="small">${esc(x[3])}</td><td>${esc(x[5])}</td></tr>`).join('');
+}
+function head(key){ return `<thead><tr><th class="num">Q</th><th class="num">Marks</th><th>${key==='music'?'Topics':'Chapter'}</th><th>${key==='english'?'Form':key==='hindi'?'प्रश्न प्रकार':key==='music'?'':'Topic'}</th><th>Question</th></tr></thead>`; }
+function wireExplorer(key){
+  const S = D[key]; const sel = document.getElementById(key+'-sel'); const out = document.getElementById(key+'-out'); const q = document.getElementById(key+'-q');
+  if(!sel) return;
+  const show = ()=>{ const p = S.papers[+sel.value];
+    const extra = key==='english' ? `<p class="small muted">Grammar items: ${esc(p.grammar.join(' · '))}<br>Writing: ${esc(p.writing.map(w=>w[0]+' – '+w[1]).join(' · '))}</p>`
+      : key==='hindi' ? `<p class="small muted hi">व्याकरण: ${esc(p.grammar.join(' · '))}${p.alankar&&p.alankar.length?' · अलंकार: '+esc(p.alankar.join(', ')):''}${p.writing&&p.writing.length?'<br>लेखन: '+esc(p.writing.join(' | ')):''}</p><p class="small muted">Source: ${esc(p.source)}</p>` : '';
+    out.innerHTML = `<p class="small">${p.url?`<a href="${esc(p.url)}" target="_blank" rel="noopener">Official file ↗</a> · `:''}<span class="muted">${esc(p.file||p.id)}${p.pages?` · ${p.pages} pages`:''}</span></p>${extra}<div class="scroll"><table class="q">${head(key)}<tbody>${rowsFor(key,p)}</tbody></table></div>`; };
+  sel.addEventListener('change', show); show();
+  q.addEventListener('input', ()=>{
+    const t = q.value.trim().toLowerCase();
+    if(t.length<3){ show(); return; }
+    const hits=[];
+    S.papers.forEach(p=>{ const list = key==='english'?p.lit.map(x=>[x[0],x[1],x[2],x[3],x[4]]): key==='music'?p.qs.map(x=>[x[0],x[1],x[3].join(', '),'',x[4]]): key==='hindi'? p.lit.map(x=>[x[0],x[1],x[2],x[3],'']) : p.qs.map(x=>[x[0],x[1],x[2],x[3],x[5]]);
+      list.forEach(x=>{ if((x[4]+' '+x[2]+' '+x[3]).toLowerCase().includes(t)) hits.push([p.session+' · '+p.set, ...x]); }); });
+    out.innerHTML = `<p class="small muted">${hits.length} matching questions${hits.length>300?' (first 300 shown)':''}</p><div class="scroll"><table class="q"><thead><tr><th>Paper</th><th class="num">Q</th><th class="num">Marks</th><th>Chapter</th><th>Question</th></tr></thead><tbody>${hits.slice(0,300).map(h=>`<tr><td class="small">${esc(h[0])}</td><td class="num">${h[1]}</td><td class="num">${h[2]??''}</td><td class="small">${esc(h[3])}</td><td>${esc(h[5])}</td></tr>`).join('')}</tbody></table></div>`;
+  });
+}
+
+/* ---------- English ---------- */
+function renderEnglish(){
+  const E = D.english;
+  const sessions = E.sessions;
+  const heat = `<table class="heat"><thead><tr><th>Chapter</th><th>Book</th>${sessions.map(s=>`<th class="v">${sessLegend(s,E.sess_n[s])}</th>`).join('')}</tr></thead><tbody>
+    ${E.chapters.map(c=>`<tr><td class="name">${esc(c)}</td><td class="small muted book">${esc(E.book[c].replace('First Flight – ','FF ').replace('Footprints without Feet','Footprints'))}</td>${sessions.map(s=>heatCell(E.heat[c][s],100)).join('')}</tr>`).join('')}</tbody></table>`;
+  const gmax = Math.max(...Object.values(E.grammar));
+  const gram = Object.entries(E.grammar).map(([k,v])=>`<tr><td>${esc(k)}</td><td style="width:45%">${bar(v,gmax)}</td><td class="num">${fmt(v,1)}</td></tr>`).join('');
+  const lt = (o)=>{ const tot=Object.values(o).reduce((a,b)=>a+b,0)||1; return Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td>${esc(k)}${E.wex[k]?`<details class="ex"><summary>Recent examples</summary><ul>${E.wex[k].map(e=>`<li><span class="tag">${esc(e[0])}</span> ${esc(e[1])}</li>`).join('')}</ul></details>`:''}</td><td style="width:35%">${bar(v,tot)}</td><td class="num">${Math.round(100*v/tot)}%</td></tr>`).join(''); };
+  V.innerHTML = `
+  <section class="block">
+    <div class="eyebrow">Subject code 184 · Theory 80 + Internal 20 (listening & speaking 5) · 3 hours</div>
+    <h2>English Language and Literature</h2>
+    <div class="grid g4">
+      <div class="panel stat"><b>20</b><span>Reading – 2 unseen passages (discursive 400–450 words + case-based factual with data 200–250 words)</span></div>
+      <div class="panel stat"><b>10</b><span>Grammar – 10 of 12 items: tenses, modals, determiners, subject–verb concord, reported speech</span></div>
+      <div class="panel stat"><b>10</b><span>Writing – formal letter (5) + analytical paragraph on chart/cues (5)</span></div>
+      <div class="panel stat"><b>40</b><span>Literature – 2 extracts (5+5), First Flight SA 4×3, Footprints SA 2×3, two long answers 6+6</span></div>
+    </div>
+    <p class="small muted">${E.papers.length} board papers analysed (2023–2026 main, supplementary and 2026 Exam-2); ${E.papers.reduce((a,p)=>a+p.lit.length,0)} literature questions tagged to chapters.</p>
+  </section>
+  <section class="block">
+    <h3>Literature: chapter ABC (40 marks)</h3>
+    <p class="lead">“Avg marks / paper” counts the marks of every question set on the chapter, including internal-choice alternatives, so it is marks <i>offered</i>, not marks you must attempt. Every 2026-27 chapter is examinable; the ranking tells you which ones CBSE reaches for most.</p>
+    ${ABC_EXPLAIN}
+    ${abcBlock('eng-abc', E.abc, {topicFirst:true, groupLabel:'Book', scoreLabel:'Avg marks offered'})}
+  </section>
+  <section class="block">
+    <h3>How often each chapter appeared (% of papers in each session)</h3>
+    <div class="panel scroll">${heat}</div>
+  </section>
+  <section class="block grid g2">
+    <div class="panel"><h3>Grammar – items per paper by topic</h3><p class="small muted">Average number of the 12 grammar items that test each area.</p><div class="scroll"><table><tbody>${gram}</tbody></table></div></div>
+    <div class="panel"><h3>Writing – letter types</h3><div class="scroll"><table><tbody>${lt(E.letters)}</tbody></table></div>
+      <h3 style="margin-top:14px">Analytical paragraph – input types</h3><div class="scroll"><table><tbody>${lt(E.paras)}</tbody></table></div></div>
+  </section>
+  <section class="block">
+    <h3>Reading passages used recently</h3>
+    <div class="panel scroll"><table class="q"><thead><tr><th>Session</th><th>Type</th><th>Opening of passage</th></tr></thead><tbody>${E.reading.map(r=>`<tr><td class="small">${esc(r[0])}</td><td class="small">${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>
+  </section>
+  <section class="block"><div class="panel"><h3>2026-27 prescribed texts</h3>
+    <p class="small"><b>First Flight – prose:</b> A Letter to God · Nelson Mandela: Long Walk to Freedom · Two Stories about Flying · From the Diary of Anne Frank · Glimpses of India · Mijbil the Otter · Madam Rides the Bus · The Sermon at Benares · The Proposal<br>
+    <b>First Flight – poems:</b> Dust of Snow · Fire and Ice · A Tiger in the Zoo · How to Tell Wild Animals · The Ball Poem · Amanda! · The Trees · Fog · The Tale of Custard the Dragon · For Anne Gregory<br>
+    <b>Footprints without Feet:</b> A Triumph of Surgery · The Thief’s Story · The Midnight Visitor · A Question of Trust · Footprints without Feet · The Making of a Scientist · The Necklace · Bholi · The Book That Saved the Earth<br>
+    <b>Words and Expressions 2:</b> Units 1–4 and 7–11.</p></div></section>
+  ${explorer('english')}`;
+  wireFilters(); wireExplorer('english');
+}
+
+/* ---------- Hindi ---------- */
+function renderHindi(){
+  const H = D.hindi; const sessions = H.sessions;
+  const heat = `<table class="heat"><thead><tr><th>पाठ</th><th>पुस्तक</th>${sessions.map(s=>`<th class="v">${sessLegend(s,H.sess_n[s])}</th>`).join('')}</tr></thead><tbody>
+    ${H.chapters.map(c=>`<tr><td class="name hi">${esc(c)}</td><td class="small muted hi book">${esc(H.book[c].replace(' खंड',''))}</td>${sessions.map(s=>heatCell(H.heat[c][s],100)).join('')}</tr>`).join('')}</tbody></table>`;
+  const amax = Math.max(...Object.values(H.alankar));
+  const al = Object.entries(H.alankar).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<tr><td class="hi">${esc(k)}</td><td style="width:50%">${bar(v,amax)}</td><td class="num">${v}</td></tr>`).join('');
+  V.innerHTML = `
+  <section class="block">
+    <div class="eyebrow">विषय कोड 002 · लिखित 80 + आंतरिक 20 · 3 घंटे</div>
+    <h2 class="hi">हिंदी पाठ्यक्रम – अ (Hindi Course A)</h2>
+    <div class="grid g4">
+      <div class="panel stat"><b>14</b><span class="hi">खंड क – अपठित गद्यांश (7) + अपठित काव्यांश (7)</span></div>
+      <div class="panel stat"><b>16</b><span class="hi">खंड ख – रचना के आधार पर वाक्य भेद, वाच्य, पद परिचय, अलंकार (प्रत्येक 4, पाँच में से चार)</span></div>
+      <div class="panel stat"><b>30</b><span class="hi">खंड ग – क्षितिज गद्य 11, क्षितिज काव्य 11, कृतिका 8</span></div>
+      <div class="panel stat"><b>20</b><span class="hi">खंड घ – अनुच्छेद 6, पत्र 5, स्ववृत्त/ई-मेल 5, विज्ञापन/संदेश 4</span></div>
+    </div>
+  </section>
+  <section class="block">
+    <h3 class="hi">साहित्य (30 अंक) – पाठ-वार ABC विश्लेषण</h3>
+    <p class="lead">Built from ${H.papers.length} papers: the 2023–2024 sets (old legacy font decoded to Hindi), the 2024 and 2025 supplementary sets, and the 2025, 2026 and 2026 Exam-2 papers plus the 2026-27 sample paper, read page by page. The pattern is very regular. Q7 is a prose extract, Q8 has 4 prose short answers (attempt 3), Q9 is a poem extract, Q10 has 4 poem short answers (attempt 3), and Q11 has 3 Kritika questions (attempt 2).</p>
+    ${ABC_EXPLAIN}
+    ${abcBlock('hin-abc', H.abc, {topicFirst:true, hi:true, groupLabel:'पुस्तक', scoreLabel:'Avg marks offered'})}
+    <div class="callout small"><b>Pattern to remember:</b> in every paper read page by page (2025, 2026, 2026 Exam-2 and the 2026-27 sample paper) all three Kritika chapters (माता का अँचल, साना-साना हाथ जोड़ि, मैं क्यों लिखता हूँ) were asked, so prepare all three. In prose, 5 of the 6 chapters appear in each paper. One is the 5-mark extract, and in recent papers it rotates between बालगोबिन भगत, नौबतखाने में इबादत and संस्कृति.</div>
+  </section>
+  <section class="block">
+    <h3>Chapter presence by session (% of papers)</h3>
+    <div class="panel scroll">${heat}</div>
+  </section>
+  <section class="block grid g2">
+    <div class="panel"><h3 class="hi">अलंकार – कौन-से पूछे गए (2025–2026)</h3><p class="small muted">Syllabus: उपमा, रूपक, उत्प्रेक्षा, अतिशयोक्ति, मानवीकरण (अर्थालंकार only).</p><div class="scroll"><table><tbody>${al}</tbody></table></div></div>
+    <div class="panel"><h3 class="hi">2026-27 में हटाए गए पाठ (प्रश्न नहीं पूछे जाएँगे)</h3>
+      <ul class="hi small">${H.deleted.map(d=>`<li>${esc(d.replace(' (हटाया गया)',''))}</li>`).join('')}</ul>
+      <p class="small muted">Grammar in 2023 still included रस. From 2024 it is अलंकार. Since 2025, grammar is asked as written answers rather than MCQs.</p></div>
+  </section>
+  ${explorer('hindi')}`;
+  wireFilters(); wireExplorer('hindi');
+}
+
+/* ---------- Music ---------- */
+function renderMusic(){
+  const M = D.music; const sessions = M.sessions;
+  const all=[]; M.topics.forEach(t=>sessions.forEach(s=>all.push(M.heat[t][s]))); const hmax=Math.max(...all);
+  const heat = `<table class="heat"><thead><tr><th>Topic</th>${sessions.map(s=>`<th class="v">${esc(s)}</th>`).join('')}</tr></thead><tbody>
+    ${M.topics.map(t=>`<tr><td class="name">${esc(t)}</td>${sessions.map(s=>heatCell(M.heat[t][s],hmax)).join('')}</tr>`).join('')}</tbody></table>`;
+  const umax = 14;
+  const units = Object.entries(M.units).map(([u,v])=>{ const rec=['2024','2025','2026','2026 Exam-2','SQP 25-26','SQP 26-27'].filter(s=>v[s]!=null); const avg = rec.reduce((a,s)=>a+v[s],0)/rec.length;
+    return `<tr><td>${esc(u)}</td><td class="num">${u.startsWith('Outside')?'–':'6'}</td><td style="width:30%">${bar(avg,umax)}</td><td class="num">${fmt(avg,1)}</td></tr>`; }).join('');
+  V.innerHTML = `
+  <section class="block">
+    <div class="eyebrow">Subject code 034 · Theory 30 · Practical 50 · Internal 20 · Theory paper 2 hours</div>
+    <h2>Hindustani Music (Vocal)</h2>
+    <div class="grid g4">
+      <div class="panel stat"><b>8 × 1</b><span>Section A – MCQ, statement pairs, match the list</span></div>
+      <div class="panel stat"><b>5 × 2</b><span>Section B – short answers, each with an internal choice</span></div>
+      <div class="panel stat"><b>2 × 6</b><span>Section C – notation of Vilambit/Drut Khayal and one case-based question</span></div>
+      <div class="panel stat"><b>${M.papers.length}</b><span>theory papers analysed (2022–2026 incl. 2026 Exam-2, SQP 25-26, SQP 26-27)</span></div>
+    </div>
+  </section>
+  <section class="block">
+    <h3>Unit weightage: syllabus vs. what papers actually ask</h3>
+    <p class="lead">The 2026-27 syllabus gives 6 marks to each of 5 units. In practice papers lean on Unit 1 (definitions & musical forms) and Unit 3 (ragas & talas). Unit 2 (Tanpura) gets the least. Average is over 2024–2026 papers and the two latest sample papers, with internal choices counted at half weight.</p>
+    <div class="panel scroll"><table><thead><tr><th>Unit</th><th class="num">Syllabus</th><th></th><th class="num">Avg asked /30</th></tr></thead><tbody>${units}</tbody></table></div>
+  </section>
+  <section class="block">
+    <h3>Topic ABC analysis</h3>
+    ${ABC_EXPLAIN}
+    ${abcBlock('mus-abc', M.abc, {topicFirst:true, groupLabel:'Unit', scoreLabel:'Avg marks /30'})}
+    <div class="callout small"><b>2026-27 prescribed content:</b> Ragas Bhupali, Khamaj, Brindavani Sarang · Talas Tilwada, Chautala, Rupak with Thah, Dugun, Tigun and Chaugun · Aalap, Taan, Meend, Kan, Dhrupad, Dhamar, Tarana · structure and tuning of the Tanpura · Tansen, Sadarang, Faiyaz Khan, Omkarnath Thakur.</div>
+  </section>
+  <section class="block"><h3>Topic marks per paper (scaled to 30)</h3><div class="panel scroll">${heat}</div></section>
+  ${explorer('music')}`;
+  wireFilters(); wireExplorer('music');
+}
+
+/* ---------- Overview ---------- */
+function renderOverview(){
+  const c = D.coverage;
+  const card = (key, name, items, unit) => `<div class="panel"><div class="eyebrow">${esc(unit)}</div><h3 style="margin:4px 0 10px"><a href="#${key}">${esc(name)}</a></h3>
+    <ol class="small" style="margin:0;padding-left:18px">${items.slice(0,6).map(x=>`<li>${chip(x.cls)} <span class="${key==='hindi'?'hi':''}">${esc(x.t)}</span> <span class="muted">· ${esc(x.c)}</span></li>`).join('')}</ol></div>`;
+  const topA = k => D[k].abc.slice(0,6).map(x=>({cls:x.cls,t:x.topic,c:x.chapter}));
+  const topCh = k => D[k].abc.slice(0,6).map(x=>({cls:x.cls,t:x.chapter,c:x.topic}));
+  const predTop = k => Object.entries(D[k].pred).filter(([c])=>!c.startsWith('Map')).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([c,v])=>`${esc(c)} <b>${fmt(v)}</b>`).join(' · ');
+  V.innerHTML = `
+  <section class="block">
+    <h2>What this site covers</h2>
+    <div class="grid g4">
+      <div class="panel stat"><b>${(c.board_pdfs+c.sqp_pdfs).toLocaleString('en-IN')}</b><span>PDFs downloaded from cbse.gov.in and cbseacademic.nic.in</span></div>
+      <div class="panel stat"><b>${(c.board_pages+c.sqp_pages).toLocaleString('en-IN')}</b><span>pages processed page by page</span></div>
+      <div class="panel stat"><b>${D.maths.papers.length+D.science.papers.length+D.sst.papers.length+D.english.papers.length+D.hindi.papers.length+D.music.papers.length}</b><span>question papers analysed question by question</span></div>
+      <div class="panel stat"><b>2022→2027</b><span>board sessions 2022–2026 + sample papers up to 2026-27</span></div>
+    </div>
+    <div class="callout small">CBSE has said there is <b>no change in question paper design or assessment pattern for 2026-27</b> (stated on every 2026-27 sample paper). The 2026 boards were the first year with two board exams for Class X. Exam-1 was in Feb–Mar and Exam-2 in May, and Exam-2 papers are included here.</div>
+  </section>
+  <section class="block">
+    <h3>Highest predicted chapter marks (out of 80)</h3>
+    <div class="grid g3">
+      <div class="panel small"><b>Maths:</b> ${predTop('maths')}</div>
+      <div class="panel small"><b>Science:</b> ${predTop('science')}</div>
+      <div class="panel small"><b>Social Science:</b> ${predTop('sst')}</div>
+    </div>
+  </section>
+  <section class="block">
+    <h3>Top A-class topics in each subject</h3>
+    <div class="grid g3">
+      ${card('maths','Maths Standard',topA('maths'),'Topic · chapter')}
+      ${card('science','Science',topA('science'),'Topic · chapter')}
+      ${card('sst','Social Science',topA('sst'),'Topic · chapter')}
+      ${card('english','English L&L literature',topCh('english'),'Chapter · book')}
+      ${card('hindi','Hindi A साहित्य',topCh('hindi'),'पाठ · पुस्तक')}
+      ${card('music','Music (Vocal)',topCh('music'),'Topic · unit')}
+    </div>
+  </section>
+  <section class="block"><div class="panel">
+    <h3>How to use it</h3>
+    <ol class="small method">
+      <li>Open a subject. Start with <b>chapter-wise weightage</b> to plan time in proportion to predicted marks.</li>
+      <li>In <b>Topic ABC</b>, clear every A topic first and practise all its formats (MCQ, assertion-reason, 3-mark, case-based). Open “Asked as” to see real board questions.</li>
+      <li>Check <b>repeated questions</b>. CBSE re-uses wording across years and across the main and supplementary papers.</li>
+      <li>Use the <b>paper explorer</b> search (e.g. “tangent”, “Dandi”, “Lencho”) to collect every past question on one idea.</li>
+    </ol></div></section>`;
+}
+
+/* ---------- Method ---------- */
+function renderMethod(){
+  const c = D.coverage;
+  const tbl = ['maths','science','sst','english','hindi','music'].map(k=>{ const S=D[k]; const by={}; S.papers.forEach(p=>{by[p.session]=(by[p.session]||0)+1;});
+    return `<tr><td><b>${{maths:'Maths Standard',science:'Science',sst:'Social Science',english:'English L&L',hindi:'Hindi A',music:'Music (Vocal)'}[k]}</b></td><td class="num">${S.papers.length}</td><td class="small">${Object.entries(by).map(([s,n])=>`${esc(s)} (${n})`).join(', ')}</td></tr>`; }).join('');
+  V.innerHTML = `
+  <section class="block">
+    <h2>Method & sources</h2>
+    <div class="panel"><ol class="method small">
+      <li><b>Collected.</b> All Class X archives for the six subjects from <a href="https://www.cbse.gov.in/cbsenew/question-paper.html" target="_blank" rel="noopener">cbse.gov.in → Question Papers</a>: 2022 (Term-2), 2023, 2024, 2025 and 2026 main exams, the 2022–2025 supplementary exams and the 2026 second board exam (Exam-2). Sample papers and marking schemes 2021-22 → 2026-27 and the 2026-27 syllabus came from <a href="https://cbseacademic.nic.in/" target="_blank" rel="noopener">cbseacademic.nic.in</a>. That is ${c.board_pdfs} board-paper PDFs (${c.board_pages.toLocaleString('en-IN')} pages) and ${c.sqp_pdfs} sample-paper/syllabus PDFs (${c.sqp_pages} pages).</li>
+      <li><b>Read page by page.</b> Text was extracted from every page. Bilingual papers were split into Hindi and English pages, and the English page of each question was used. ${c.text_ok} of ${c.board_pdfs} board PDFs had extractable text. Most of the rest are image scans of the same question sets in another series or language, or Urdu, Punjabi and visually-impaired versions. Older Hindi papers use a legacy (Chanakya) font, which was converted back to Devanagari. Papers with no usable text (Hindi 2025 and 2026, 2026 Exam-2, Music 2022/2023/2026 Exam-2, and the 2026-27 Hindi SQP literature section) were read as page images and recorded by hand.</li>
+      <li><b>Questions and marks.</b> Each paper was cut into numbered questions. Marks follow the official design of that year (e.g. Maths 20×1, 5×2, 6×3, 4×5, 3×4; Science and Social Science 2026 use sectioned designs). Every analysed paper adds up to 80 (or 40 for the 2022 Term-2 papers, which were scaled ×2).</li>
+      <li><b>Chapter and topic tagging.</b> Keyword dictionaries built from NCERT chapter vocabulary (terms, formulas, people, places, characters) tagged each question to a chapter and a sub-topic. About 99% of Maths and Science marks and about 92% of Social Science marks were tagged. Untagged marks (mostly text the PDF does not expose) were shared out proportionally inside the paper. Papers with under 75% tagged were left out.</li>
+      <li><b>Predicted 2026-27 weightage.</b> CBSE’s official unit marks are kept. Inside each unit, marks are split between chapters in the ratio seen in the 2024, 2025 and 2026 boards (incl. supplementary and Exam-2) and the 2024-25, 2025-26 and 2026-27 sample papers, with each session weighted equally. Chapters that are formative-only or deleted in 2026-27 get zero.</li>
+      <li><b>ABC analysis.</b> Topics are ranked by average marks per paper (2023–2026 boards + SQPs). A = the topics making up the first 70% of marks, B = the next 20%, C = the last 10%. For English and Hindi literature the unit is the chapter, and marks offered include internal-choice alternatives.</li>
+    </ol></div>
+    <div class="panel scroll"><h3>Papers analysed per subject</h3><table><thead><tr><th>Subject</th><th class="num">Papers</th><th>By session (sets)</th></tr></thead><tbody>${tbl}</tbody></table></div>
+    <div class="callout small"><b>Limits.</b> Automatic tagging is keyword-based. A question that genuinely mixes two chapters is credited to the stronger match, so a chapter’s figure can be off by about 1 mark. Predictions are statistical patterns, not leaked information. Always study the full 2026-27 syllabus, and use this site to decide where to put extra practice.</div>
+  </section>`;
+}
+
+/* ---------- router ---------- */
+const R = {overview:renderOverview, maths:()=>renderMSS('maths'), science:()=>renderMSS('science'), sst:()=>renderMSS('sst'), english:renderEnglish, hindi:renderHindi, music:renderMusic, method:renderMethod};
+function route(){
+  let k = (location.hash||'').slice(1); if(!R[k]) k='overview';
+  document.querySelectorAll('#tabs a').forEach(a=>{ if(a.dataset.k===k) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  R[k](); window.scrollTo({top:0});
+  try{ localStorage.setItem('cbse-tab', k); }catch(e){}
+}
+window.addEventListener('hashchange', route);
+if(!location.hash){ try{ const k=localStorage.getItem('cbse-tab'); if(k&&R[k]) history.replaceState(null,'','#'+k); }catch(e){} }
+route();
+document.getElementById('foot').innerHTML = `Data generated ${esc(D.generated)} from official CBSE question papers, sample papers and the 2026-27 curriculum. Not affiliated with CBSE. Question texts are shortened excerpts for reference; download full papers from the official links.`;
+})();
+</script>
+</body>
+</html>
